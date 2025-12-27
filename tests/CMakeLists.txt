@@ -2,6 +2,8 @@ add_executable(tests
     test.cpp
     dynamic_array.cpp
     append.cpp
+    prepend.cpp
+    concat.cpp
 )
 
 target_include_directories(tests PUBLIC

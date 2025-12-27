@@ -77,7 +77,7 @@ namespace gens
     template <class T>
     GeneratorT<T> append(GeneratorT<T> base, T v)
     {
-        return smartptr::MakeUnique<AppendGenerator<T>>(std::move(base), std::move(v));
+        return smartptr::MakeUnique<AppendGenerator<T>>(smartptr::MoveRef(base), smartptr::MoveRef(v));
     }
 
 } // namespace gens
