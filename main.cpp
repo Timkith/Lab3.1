@@ -3,21 +3,24 @@
 #include <iostream>
 
 int main() {
-    DynamicArray<int> a = {1,2,3};
-    a.Append(4);
-    a.Append(5);
-    a.Append(6);
 
-    // // auto el = append(a.GetGenerator(), 4);
-    auto el = a.GetGenerator();
-
-  
-
-    while (el->HasNext()) {
-        std::cout << el->GetCurrent() << std::endl;
-        el->Next();
+    DynamicArray<int> a;
+    auto aa = append(a.GetGenerator(), 1);
+    for (auto ag=smartptr::MoveRef(aa); ag->HasNext(); ag->Next()) {
+        std::cout << ag->GetCurrent() << std::endl;
     }
-    
+
+
+    DynamicArray<int> arr = {1,2,3,4,5,6,7};
+    auto ag = append(append(arr.GetGenerator(), 777), 88);
+      while (ag->HasNext()) {
+        std::cout << ag->GetCurrent() << std::endl;
+        ag->Next();
+    }
+
+    for (auto ag=append(arr.GetGenerator(), 128); ag->HasNext(); ag->Next()) {
+        std::cout << ag->GetCurrent() << std::endl;
+    }
 
     return 0;
 }

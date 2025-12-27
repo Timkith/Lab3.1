@@ -13,11 +13,10 @@ class DynamicArray : public Generamble<T>
     class DynamicArrayGenerator : public IGenerator<T>
     {
         DynamicArray<T> &data;
-        size_t pos;
+        size_t pos = 0;
 
     public:
-        DynamicArrayGenerator(DynamicArray<T> &data) : data(data) {}
-        // DynamicArrayGenerator(T *data, size_t size) : data(data) {}
+        DynamicArrayGenerator(DynamicArray<T> &data) : data(data), pos(0) {}
 
         IGenerator<T> &Next() override
         {
@@ -29,14 +28,14 @@ class DynamicArray : public Generamble<T>
             throw Exceptions::IndexOutOfRange();
         }
 
-        T &GetCurrent() override
+        const T& GetCurrent() const override
         {
             if (pos >= data.GetLength())
                 throw Exceptions ::IndexOutOfRange();
             return data.data[pos];
         }
 
-        bool HasNext() override
+        bool HasNext() const override
         {
             return pos < data.GetLength();
         };
@@ -152,9 +151,8 @@ public:
         return data[index];
     }
 
-    smartptr::UniquePtr<IGenerator<T>> GetGenerator() override
+    GeneratorT<T> GetGenerator() override
     {
         return smartptr::MakeUnique<Generator>(*this);
-        // return smartptr::UniquePtr<IGenerator<T>>(new DynamicArrayGenerator(*this));
     }
 };

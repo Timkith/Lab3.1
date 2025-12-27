@@ -6,6 +6,11 @@ TEST(DynamicArray, Empty) {
     ASSERT_EQ(arr.GetLength(), 0);
 }
 
+TEST(DynamicArray, EmptyGenerator) {
+    DynamicArray<int> arr;
+    auto g = arr.GetGenerator();
+    ASSERT_FALSE(g->HasNext());
+}
 
 TEST(DynamicArray, PushBack) {
     DynamicArray<int> arr;
