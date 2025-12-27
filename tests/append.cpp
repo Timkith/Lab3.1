@@ -2,11 +2,14 @@
 #include <DynamicArray.h>
 #include <Generator.h>
 
+using namespace containers;
+using namespace smartptr;
+
 TEST(AppendGenerator, Empty)
 {
     DynamicArray<int> emptyArray;
     auto baseGen = emptyArray.GetGenerator();
-    auto appendGen = append(smartptr::MoveRef(baseGen), 42);
+    auto appendGen = append(MoveRef(baseGen), 42);
     // смотри, Тимур, делаем по шагам:
     ASSERT_TRUE(appendGen->HasNext());// генератор не начат, элемент есть впереди
     ASSERT_EQ(appendGen->GetCurrent(), 42);//текущий, первый, элемент 42
@@ -69,8 +72,8 @@ TEST(AppendGenerator, AppendChain)
 {
     DynamicArray<int> array{100};
     auto baseGen = array.GetGenerator();
-    auto appendGen1 = append(smartptr::MoveRef(baseGen), 200);
-    auto appendGen2 = append(smartptr::MoveRef(appendGen1), 300);
+    auto appendGen1 = append(MoveRef(baseGen), 200);
+    auto appendGen2 = append(MoveRef(appendGen1), 300);
 
     ASSERT_EQ(appendGen2->GetCurrent(), 100);
     appendGen2->Next();

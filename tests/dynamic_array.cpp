@@ -1,6 +1,9 @@
 #include <asrt.h>
 #include <DynamicArray.h>
 
+using namespace containers;
+
+
 TEST(DynamicArray, Empty) {
     DynamicArray<int> arr;
     ASSERT_EQ(arr.GetLength(), 0);

@@ -10,6 +10,7 @@ add_executable(Timur_lab4 main.cpp
 target_include_directories(Timur_lab4 PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/Containers
         ${CMAKE_CURRENT_SOURCE_DIR}/Sequences
+        ${CMAKE_CURRENT_SOURCE_DIR}/Sequences/Generators
         ${CMAKE_CURRENT_SOURCE_DIR}/Utilities
         ${CMAKE_CURRENT_SOURCE_DIR}/Utilities/Exceptions
 )

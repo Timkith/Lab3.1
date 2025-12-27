@@ -2,6 +2,8 @@
 #include "SmartPtr.hpp"
 #include <iostream>
 
+using namespace containers;
+
 int main() {
 
     DynamicArray<int> a;
