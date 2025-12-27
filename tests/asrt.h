@@ -44,20 +44,35 @@
         } \
     } while(0)
 
-#define ASSERT_THROW(code) do { \
+#define ASSERT_NO_THROW(code) do { \
     try { code;\
-        throw TestFailure("success"); \
-     } catch (TestFailure &t) { \
+        throw _TestFailure("success"); \
+     } catch (_TestFailure &t) { \
     } \
     catch (...) { \
-        throw TestFailure(#code " failed"); \
+        throw TestFailure(#code " throwed exception "); \
     } \
+} while(0)
+
+#define ASSERT_THROW(code) do { \
+    try { code;\
+        throw _TestFailure("success"); \
+     } catch (_TestFailure &t) { \
+        throw TestFailure(#code " didn't throwed any exception "); \
+    } catch(...) {\
+    \
+    }\
 } while(0)
 
 
 class TestFailure : public std::runtime_error {
 public:
     TestFailure(const std::string& msg) : std::runtime_error(msg) {}
+};
+
+class _TestFailure : public std::runtime_error {
+public:
+    _TestFailure(const std::string& msg) : std::runtime_error(msg) {}
 };
 
 class TestRegistry {

@@ -19,7 +19,7 @@ class DynamicArray : public Generamble<T>
         DynamicArrayGenerator(DynamicArray<T> &data) : data(data) {}
         // DynamicArrayGenerator(T *data, size_t size) : data(data) {}
 
-        IGenerator<T>& Next() override
+        IGenerator<T> &Next() override
         {
             if (this->HasNext())
             {
@@ -31,20 +31,19 @@ class DynamicArray : public Generamble<T>
 
         T &GetCurrent() override
         {
-            if (pos >= data.size)
+            if (pos >= data.GetLength())
                 throw Exceptions ::IndexOutOfRange();
             return data.data[pos];
         }
 
         bool HasNext() override
         {
-            return pos < data.size;
+            return pos < data.GetLength();
         };
     };
     using Generator = DynamicArray<T>::DynamicArrayGenerator;
 
 public:
-
     DynamicArray() : size(0), capacity(10)
     {
         data = new T[capacity];
@@ -57,6 +56,12 @@ public:
         {
             data[i] = items[i];
         }
+    }
+
+    DynamicArray(std::initializer_list<T> list) : size(list.size()), capacity(list.size()), 
+        data(static_cast<T*>(::operator new(sizeof(T) * list.size())))
+    {
+        std::copy(list.begin(), list.end(), data);
     }
 
     DynamicArray(size_t size) : size(0), capacity(size)
