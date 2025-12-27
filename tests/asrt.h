@@ -146,12 +146,17 @@ public:
                 try {
                     std::cout << "Test: " << test.name_ << " ... ";
                     test.func_();
-                    std::cout << "\033[32mPASS\033[0m\n";
+                    std::cout << "\033[32mPASS\033[0m" << std::endl;
                     ++passed;
                 } catch (const TestFailure& e) {
-                    std::cout << "\033[31mFAIL\033[0m\n";
-                    std::cout << "  " << e.what() << "\n";
+                    std::cout << "\033[31mFAIL\033[0m" << std::endl;
+                    std::cout << "  " << e.what() << std::endl;
                     ++failed;
+                }
+                catch (...) {
+                    std::cout << "\033[31mCRASH\033[0m" << std::endl;
+                    ++failed;
+                    throw;
                 }
             }
         }
