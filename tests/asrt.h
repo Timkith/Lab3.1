@@ -44,6 +44,15 @@
         } \
     } while(0)
 
+#define ASSERT_THROW(code) do { \
+    try { code;\
+        throw TestFailure("success"); \
+     } catch (TestFailure &t) { \
+    } \
+    catch (...) { \
+        throw TestFailure(#code " failed"); \
+    } \
+} while(0)
 
 
 class TestFailure : public std::runtime_error {
