@@ -4,6 +4,7 @@ add_executable(tests
     append.cpp
     prepend.cpp
     concat.cpp
+    take.cpp
 )
 
 target_include_directories(tests PUBLIC

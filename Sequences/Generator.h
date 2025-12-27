@@ -3,6 +3,7 @@
 #include "Generators/AppendGenerator.h"
 #include "Generators/PrependGenerator.h"
 #include "Generators/ConcatGenerator.h"
+#include "Generators/TakeSkipGenerator.h"
 
 /*****
 template <class T>
