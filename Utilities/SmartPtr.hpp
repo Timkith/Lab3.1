@@ -25,6 +25,13 @@ namespace smartptr
     constexpr T &&
     PassForward(typename RemoveRef<T>::type &t) noexcept { return static_cast<T &&>(t); }
 
+    template <typename T>
+    constexpr typename std::remove_reference<T>::type &&
+    MoveRef(T &&t) noexcept
+    {
+        return static_cast<typename RemoveRef<T>::type &&>(t);
+    }
+
     template <class T>
     class UniquePtr
     {
@@ -87,9 +94,9 @@ namespace smartptr
         return UniquePtr<T>(new T(PassForward<Args>(args)...));
     }
 
-
     template <class Base, class Derived, class... Args>
-    UniquePtr<Base> MakeUnique(std::in_place_type_t<Derived>, Args&&... args) {
+    UniquePtr<Base> MakeUnique(std::in_place_type_t<Derived>, Args &&...args)
+    {
         return UniquePtr<Base>(new Derived(PassForward<Args>(args)...));
     }
 
