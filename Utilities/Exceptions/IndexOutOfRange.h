@@ -2,12 +2,21 @@
 
 #include <string>
 
-namespace Exception {
-    class IndexOutOfRange: public std::exception {
-        constexpr static std::string message = "Index out of range";
-    public:
-        [[nodiscard]] const char* what() const noexcept override {
-            return message.c_str();
+namespace Exceptions
+{
+    // class IndexOutOfRange: public std::logic_error {
+    // public:
+    // IndexOutOfRange(const std::string& message): std::logic_error(message) {}
+    //     // [[nodiscard]] const char* what() const noexcept override {
+    //     //     return message;
+    //     // }
+    // };
+
+    struct IndexOutOfRange : public std::exception
+    {
+        const char *what() const throw()
+        {
+            return "C++ Exception";
         }
     };
 }
